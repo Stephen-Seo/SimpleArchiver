@@ -2,6 +2,8 @@
 
 ## Upcoming Changes
 
+## Version 4.3.7
+
 Fix build if not cloned from git repository (CMake changes, minor source
 changes).
 
