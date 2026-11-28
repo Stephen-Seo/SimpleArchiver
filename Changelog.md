@@ -2,6 +2,9 @@
 
 ## Upcoming Changes
 
+Fix build if not cloned from git repository (CMake changes, minor source
+changes).
+
 ## Version 4.3.6
 
 Refactor how white/black-lists are handled
