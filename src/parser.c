@@ -2046,9 +2046,12 @@ int simple_archiver_parse_args(int argc, const char **argv,
       } else if (strcmp(argv[0], "--version") == 0) {
         fprintf(stderr, "Version: %s\n", SIMPLE_ARCHIVER_VERSION_STR);
 #ifdef COM_SEODISPARATE_SIMPLE_ARCHIVER_GIT_VERSION_STRING
-        fprintf(stderr,
-                "git-version: %s\n",
-                COM_SEODISPARATE_SIMPLE_ARCHIVER_GIT_VERSION_STRING);
+        if (strcmp(COM_SEODISPARATE_SIMPLE_ARCHIVER_GIT_VERSION_STRING,
+                   "(no version)") != 0) {
+          fprintf(stderr,
+                  "git-version: %s\n",
+                  COM_SEODISPARATE_SIMPLE_ARCHIVER_GIT_VERSION_STRING);
+        }
 #endif
 #ifdef COM_SEODISPARATE_SIMPLE_ARCHIVER_EXTRA_VERSION_STR
         fprintf(stderr,
