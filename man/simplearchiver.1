@@ -120,13 +120,13 @@ you are not sure which to use, it is sane to just use the default version.
 .BR --chunk-min-size " " \fIbytes\fR " | " --chunk-min-size=\fIbytes\fR
 Sets the minimum chunk size when creating archives. By default, this is 256MiB.
 Note that this value must be specified in bytes or with one of the following
-suffixes (without spaces): KB, KiB, MB, MiB, GB, or GiB. "32MiB" is valid but
-"32 MiB" is not. The behavior is as follows: combine files into a chunk until
-the size of the chunk is at least the "chunk-min-size" value. When it reaches
-the value, then the chunk is created/compressed and a new chunk is designated
-for the remaining files until there are none left. If there are no more files
-to put in a chunk before this limit is reached, then the chunk will simply stop
-accumulating files and will be stored/compressed as the last chunk.
+suffixes (without spaces): KB, KiB, MB, MiB, GB, or GiB. "32MiB" and "32MB" is
+valid but "32 MiB" is not. The behavior is as follows: combine files into a
+chunk until the size of the chunk is at least the "chunk-min-size" value. When
+it reaches the value, then the chunk is created/compressed and a new chunk is
+designated for the remaining files until there are none left. If there are no
+more files to put in a chunk before this limit is reached, then the chunk will
+simply stop accumulating files and will be stored/compressed as the last chunk.
 .TP
 .BR --no-pre-sort-files
 Do not pre-sort files before they are stored into a new archive. By default,
@@ -146,26 +146,30 @@ of empty directories is only done for file formats 2 and onwards by default.
 .BR --force-uid " " \fIUID\fR " | " --force-uid=\fIUID\fR
 Force the ownership of all archived items to the given UID when creating an
 archive. Note that this option will only take effect on extraction if the
-current effective user ID is 0 (root).
+current effective user ID is 0 (root) or if the current user has the CAP_CHOWN
+capability (if libcap support is enabled).
 .TP
 .BR --force-user " " \fIusername\fR " | " --force-user=\fIusername\fR
 Force the ownership of all archived items to the given user when creating an
 archive. If the user does not exist on the machine creating/extracting an
 archive, then \fBsimplearchiver\fR will stop with an error. Note that this
 option will only take effect on extraction if the current effective user ID is
-0 (root).
+0 (root) or if the current user has the CAP_CHOWN capability (if libcap support
+is enabled).
 .TP
 .BR --force-gid " " \fIGID\fR " | " --force-gid=\fIGID\fR
 Force the group of all archived items to the given GID when creating or
 extracting an archive. Note that this option will only take effect on
-extraction if the current effective user ID is 0 (root).
+extraction if the current effective user ID is 0 (root) or if the current user
+has the CAP_CHOWN capability (if libcap support is enabled).
 .TP
 .BR --force-group " " \fIgroupname\fR " | " --force-group=\fIgroup\fR
 Force the group of all archived items to the given group when creating an
 archive. If the group does not exist on the machine creating/extracting an
 archive, then \fBsimplearchiver\fR will stop with an error. Note that this
 option will only take effect on extraction if the current effective user ID is
-0 (root).
+0 (root) or if the current user has the CAP_CHOWN capability (if libcap support
+is enabled).
 .TP
 .BR --extract-prefer-uid
 Prefer the archive's stored UID over username. By default, the username stored
@@ -306,12 +310,13 @@ Enables a preset of known file extensions to be checked against when archiving
 with compression for file format version 6 (and onward). In other words, each
 file extension in the preset is added to a set that will be checked against
 when checking each file in a chunk. Note that file extension checking is case
-insensitive.
+insensitive. Check \fBConditional Chunk Compression ...\fR for details.
 .TP
 .BR --add-file-ext " " \fIext\fR " | " --add-file-ext=\fIext\fR
 Adds an extension to the set of known file extensions to be checked against
 when archiving with compression for file format version 6 (and onward). Note
-that file extension checking is case insensitive.
+that file extension checking is case insensitive. Check \fBConditional Chunk
+Compression ...\fR for details.
 .TP
 .BR --v6-remove-empty-dirs
 When using file format version 6 and extracting an archive, this options tells
