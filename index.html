@@ -159,13 +159,14 @@ is sane to just use the default version.</p>
 <p>Sets the minimum chunk size when creating archives. By default, this
 is 256MiB. Note that this value must be specified in bytes or with one
 of the following suffixes (without spaces): KB, KiB, MB, MiB, GB, or
-GiB. "32MiB" is valid but "32 MiB" is not. The behavior is as follows:
-combine files into a chunk until the size of the chunk is at least the
-"chunk-min-size" value. When it reaches the value, then the chunk is
-created/compressed and a new chunk is designated for the remaining files
-until there are none left. If there are no more files to put in a chunk
-before this limit is reached, then the chunk will simply stop
-accumulating files and will be stored/compressed as the last chunk.</p>
+GiB. "32MiB" and "32MB" is valid but "32 MiB" is not. The behavior is as
+follows: combine files into a chunk until the size of the chunk is at
+least the "chunk-min-size" value. When it reaches the value, then the
+chunk is created/compressed and a new chunk is designated for the
+remaining files until there are none left. If there are no more files to
+put in a chunk before this limit is reached, then the chunk will simply
+stop accumulating files and will be stored/compressed as the last
+chunk.</p>
 </dd>
 <dt><strong>--no-pre-sort-files</strong></dt>
 <dd>
@@ -193,7 +194,9 @@ by default.</p>
 <dd>
 <p>Force the ownership of all archived items to the given UID when
 creating an archive. Note that this option will only take effect on
-extraction if the current effective user ID is 0 (root).</p>
+extraction if the current effective user ID is 0 (root) or if the
+current user has the CAP_CHOWN capability (if libcap support is
+enabled).</p>
 </dd>
 <dt><strong>--force-user</strong> <strong><em>username</em></strong> |
 <strong>--force-user=<em>username</em></strong></dt>
@@ -202,14 +205,18 @@ extraction if the current effective user ID is 0 (root).</p>
 creating an archive. If the user does not exist on the machine
 creating/extracting an archive, then <strong>simplearchiver</strong>
 will stop with an error. Note that this option will only take effect on
-extraction if the current effective user ID is 0 (root).</p>
+extraction if the current effective user ID is 0 (root) or if the
+current user has the CAP_CHOWN capability (if libcap support is
+enabled).</p>
 </dd>
 <dt><strong>--force-gid</strong> <strong><em>GID</em></strong> |
 <strong>--force-gid=<em>GID</em></strong></dt>
 <dd>
 <p>Force the group of all archived items to the given GID when creating
 or extracting an archive. Note that this option will only take effect on
-extraction if the current effective user ID is 0 (root).</p>
+extraction if the current effective user ID is 0 (root) or if the
+current user has the CAP_CHOWN capability (if libcap support is
+enabled).</p>
 </dd>
 <dt><strong>--force-group</strong> <strong><em>groupname</em></strong> |
 <strong>--force-group=<em>group</em></strong></dt>
@@ -218,7 +225,9 @@ extraction if the current effective user ID is 0 (root).</p>
 creating an archive. If the group does not exist on the machine
 creating/extracting an archive, then <strong>simplearchiver</strong>
 will stop with an error. Note that this option will only take effect on
-extraction if the current effective user ID is 0 (root).</p>
+extraction if the current effective user ID is 0 (root) or if the
+current user has the CAP_CHOWN capability (if libcap support is
+enabled).</p>
 </dd>
 <dt><strong>--extract-prefer-uid</strong></dt>
 <dd>
@@ -433,14 +442,16 @@ enumerated.</p>
 archiving with compression for file format version 6 (and onward). In
 other words, each file extension in the preset is added to a set that
 will be checked against when checking each file in a chunk. Note that
-file extension checking is case insensitive.</p>
+file extension checking is case insensitive. Check <strong>Conditional
+Chunk Compression ...</strong> for details.</p>
 </dd>
 <dt><strong>--add-file-ext</strong> <strong><em>ext</em></strong> |
 <strong>--add-file-ext=<em>ext</em></strong></dt>
 <dd>
 <p>Adds an extension to the set of known file extensions to be checked
 against when archiving with compression for file format version 6 (and
-onward). Note that file extension checking is case insensitive.</p>
+onward). Note that file extension checking is case insensitive. Check
+<strong>Conditional Chunk</strong> Compression ... for details.</p>
 </dd>
 <dt><strong>--v6-remove-empty-dirs</strong></dt>
 <dd>
